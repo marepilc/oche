@@ -101,7 +101,8 @@ pub struct PlayerResult {
     pub turns: i64,
 }
 
-/// Statistics of one player. X01 totals cover every X01 game; `training` lists drill sessions.
+/// Statistics of one player, optionally narrowed to one game variant (see `Local::variants`).
+/// X01 totals cover every X01 game; `training` lists drill sessions.
 #[derive(Debug, Clone, Serialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct PlayerStats {
@@ -121,12 +122,47 @@ pub struct PlayerStats {
     /// Visits that started on a three-dart finish with double out.
     pub checkout_chances: i64,
     pub best_checkout: i64,
+    pub highest_visit: i64,
+    /// X01 visits scoring 0–59, 60–99, 100–139, 140–179 and 180.
+    pub visits: [i64; 5],
+    /// Segments of the darts that checked out (25 for the bull), most used first.
+    pub finishes: Vec<SegmentCount>,
     pub timeline: Vec<GamePoint>,
     /// Darts by board area, in every mode.
     pub heat: Vec<HeatCell>,
     pub cricket: CricketTotals,
     pub atc: AtcTotals,
+    /// Marks per round in each Cricket game.
+    pub cricket_timeline: Vec<GameValue>,
+    /// Average darts per won leg in each Around the Clock game the player won a leg in.
+    pub atc_timeline: Vec<GameValue>,
     pub training: Vec<GameSummary>,
+}
+
+/// A game variant the player has played: `x01-501-do`, `x01-301-di-do`, `cricket`, `cricket-ct`,
+/// `atc`, `atc-skips`, or a drill kind (`checkout`, `scoring`, `bobs27`).
+#[derive(Debug, Clone, Serialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Variant {
+    pub key: String,
+    pub mode: String,
+    pub games: i64,
+    pub last_played: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct GameValue {
+    pub game_id: String,
+    pub started_at: DateTime<Utc>,
+    pub value: f64,
+}
+
+#[derive(Debug, Clone, Serialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct SegmentCount {
+    pub segment: i32,
+    pub count: i64,
 }
 
 #[derive(Debug, Clone, Serialize, PartialEq)]

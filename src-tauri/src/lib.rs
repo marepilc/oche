@@ -32,6 +32,7 @@ pub fn run() {
             commands::game_load,
             commands::games_list,
             commands::player_stats,
+            commands::player_variants,
             commands::remote_get,
             commands::remote_test,
             commands::remote_connect,

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Statistics are split by game variant (501 double out, 301 double in/out, Cricket, cut-throat, Around the Clock,
+  each drill), with an overview card per variant; keys `0`–`9` switch between them.
+- New charts: visits by score band, finishing doubles, Cricket marks per target, MPR and darts-per-leg trends,
+  first 9 next to the average.
+- Views that do not fit the window scroll with a visible scrollbar and keep room at the bottom;
+  the game screen fits small windows better.
+
 ## 0.1.0 — 2026-10-09
 
 First public version.

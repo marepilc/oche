@@ -148,8 +148,8 @@
 </div>
 
 <style>
-  .wrap { max-width: 760px; margin-inline: auto; width: 100%; padding-block: 24px; display: grid; gap: 16px; overflow: auto; height: 100%; align-content: start; }
-  h1 { margin: 0; font-family: var(--font-score); font-weight: 800; font-size: 44px; text-transform: uppercase; letter-spacing: 0.02em; }
+  .wrap { padding-inline: max(0px, calc((100% - 760px) / 2)); padding-block: clamp(14px, 3vh, 24px) 48px; display: grid; gap: 16px; overflow: auto; height: 100%; align-content: start; }
+  h1 { margin: 0; font-family: var(--font-score); font-weight: 800; font-size: clamp(30px, 5vh, 44px); line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em; }
   .games { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   li { border: 1px solid var(--line); border-radius: var(--r); padding: 8px 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
   li > :not(.resume) { grid-column: 1; }

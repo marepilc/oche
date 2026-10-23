@@ -9,7 +9,7 @@ use tauri::State;
 use crate::store::local::Imported;
 use crate::store::remote::{self, Contents, Remote, RemoteConfig};
 use crate::store::sync::{Sync, SyncStatus};
-use crate::store::{GameRecord, GameSummary, Player, PlayerStats};
+use crate::store::{GameRecord, GameSummary, Player, PlayerStats, Variant};
 
 type Db<'a> = State<'a, Arc<Sync>>;
 type Res<T> = Result<T, String>;
@@ -72,8 +72,13 @@ pub async fn games_list(db: Db<'_>, limit: Option<i64>) -> Res<Vec<GameSummary>>
 }
 
 #[tauri::command]
-pub async fn player_stats(db: Db<'_>, id: String, since: Option<DateTime<Utc>>) -> Res<PlayerStats> {
-    db.local.stats(&id, since).await.map_err(err)
+pub async fn player_stats(db: Db<'_>, id: String, since: Option<DateTime<Utc>>, variant: Option<String>) -> Res<PlayerStats> {
+    db.local.stats(&id, since, variant.as_deref()).await.map_err(err)
+}
+
+#[tauri::command]
+pub async fn player_variants(db: Db<'_>, id: String, since: Option<DateTime<Utc>>) -> Res<Vec<Variant>> {
+    db.local.variants(&id, since).await.map_err(err)
 }
 
 #[derive(Serialize)]

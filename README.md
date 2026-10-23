@@ -14,7 +14,8 @@ Oche keeps the score, suggests checkouts and stores every dart for statistics.
 - **Checkout hints:** the main route plus alternatives finishing on other doubles, for the darts left in the turn.
 - **History** of every game and session, and **statistics**: 3-dart average, first 9, checkout %,
   180s, best leg, average over time, a heat map of where your darts land, Cricket MPR,
-  training results, and a side-by-side comparison of players — for all time or the last 30/90/365 days.
+  training results, and a side-by-side comparison of players — for all time or the last 30/90/365 days,
+  overall or for one game variant (501 double out, Cricket cut-throat, a drill…).
 - **Storage:** everything is saved locally in SQLite after each confirmed turn. Optionally,
   connect an empty **PostgreSQL** or **MySQL/MariaDB** database and Oche creates its tables there
   and sends games in the background; a second computer can fetch them from the same server.

@@ -62,13 +62,19 @@
   @media (max-width: 1000px) {
     .game {
       grid-template-columns: minmax(220px, 1fr) minmax(0, 1.4fr);
-      grid-template-rows: auto minmax(0, 1fr) auto;
+      /* The scoreboard takes what it needs up to about half the height; the turn panel scrolls in the rest. */
+      grid-template-rows: fit-content(55%) minmax(0, 1fr) auto;
       grid-template-areas: 'left board' 'side board' 'cmd cmd';
     }
   }
   .left { grid-area: left; display: flex; flex-direction: column; gap: 10px; padding-block: 16px; overflow: auto; }
   .board-wrap { grid-area: board; min-height: 0; display: grid; place-items: center; padding-block: 16px; }
   .side { grid-area: side; display: flex; flex-direction: column; gap: 14px; padding-block: 16px; overflow: auto; }
+  @media (max-height: 640px) {
+    .left, .board-wrap, .side { padding-block: 10px; }
+    .side { gap: 10px; }
+    .cmd { padding-block: 6px; }
+  }
 
   .cmd { grid-area: cmd; background: var(--bg-dark); border-top: 1px solid var(--line); margin-inline: -16px; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
   .prompt { font-size: 22px; font-weight: 700; min-width: 8ch; display: flex; align-items: center; gap: 8px; }

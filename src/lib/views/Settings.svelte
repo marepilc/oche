@@ -151,8 +151,8 @@
 </div>
 
 <style>
-  .wrap { max-width: 640px; margin-inline: auto; width: 100%; padding-block: 24px; display: grid; gap: 22px; align-content: start; height: 100%; overflow: auto; }
-  h1 { margin: 0; font-family: var(--font-score); font-weight: 800; font-size: 44px; text-transform: uppercase; letter-spacing: 0.02em; }
+  .wrap { padding-inline: max(0px, calc((100% - 640px) / 2)); padding-block: clamp(14px, 3vh, 24px) 48px; display: grid; gap: 22px; align-content: start; height: 100%; overflow: auto; }
+  h1 { margin: 0; font-family: var(--font-score); font-weight: 800; font-size: clamp(30px, 5vh, 44px); line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em; }
   section { display: grid; gap: 8px; }
   .seg { display: flex; flex-wrap: wrap; gap: 6px; }
   .seg label { border: 1px solid var(--line); border-radius: var(--r); padding: 6px 12px; cursor: pointer; display: flex; gap: 6px; align-items: center; }

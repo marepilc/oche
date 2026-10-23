@@ -66,15 +66,48 @@ export interface PlayerStats {
   checkouts: number;
   checkoutChances: number;
   bestCheckout: number;
+  highestVisit: number;
+  /** X01 visits scoring 0–59, 60–99, 100–139, 140–179 and 180. */
+  visits: [number, number, number, number, number];
+  /** Segments that finished legs (25 for the bull), most used first. */
+  finishes: { segment: number; count: number }[];
   timeline: { gameId: string; startedAt: string; average: number; first9: number }[];
   heat: { segment: number; ring: string; count: number }[];
   cricket: { games: number; legsPlayed: number; legsWon: number; darts: number; marks: number };
   atc: { games: number; legsPlayed: number; legsWon: number; darts: number; bestLeg: number | null };
+  /** Marks per round, game by game. */
+  cricketTimeline: GameValue[];
+  /** Darts per won leg, game by game. */
+  atcTimeline: GameValue[];
   training: GameSummary[];
 }
 
-/** Statistics of one player, from games started at or after `since` (ISO time; all games when null). */
-export const playerStats = (id: string, since: string | null = null) => invoke<PlayerStats>('player_stats', { id, since });
+export interface GameValue {
+  gameId: string;
+  startedAt: string;
+  value: number;
+}
+
+/**
+ * A game variant a player has played: `x01-501-do`, `x01-301-di-do`, `x01-501-so`, `cricket`, `cricket-ct`,
+ * `atc`, `atc-skips`, or a drill kind (`checkout`, `scoring`, `bobs27`).
+ */
+export interface Variant {
+  key: string;
+  mode: GameRecord['mode'];
+  games: number;
+  lastPlayed: string;
+}
+
+/**
+ * Statistics of one player, from games started at or after `since` (ISO time; all games when null),
+ * of one variant or of all of them.
+ */
+export const playerStats = (id: string, since: string | null = null, variant: string | null = null) =>
+  invoke<PlayerStats>('player_stats', { id, since, variant });
+
+/** The variants a player has played since `since`, most played first. */
+export const playerVariants = (id: string, since: string | null = null) => invoke<Variant[]>('player_variants', { id, since });
 
 export const remoteGet = () => invoke<{ config: RemoteConfig; hasPassword: boolean }>('remote_get');
 export const remoteTest = (config: RemoteConfig, password: string) =>

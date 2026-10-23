@@ -187,8 +187,8 @@
 </div>
 
 <style>
-  .wrap { max-width: 640px; margin-inline: auto; width: 100%; padding-block: 24px; display: grid; gap: 22px; overflow: auto; height: 100%; align-content: start; }
-  h1 { margin: 0; font-family: var(--font-score); font-weight: 800; font-size: 44px; text-transform: uppercase; letter-spacing: 0.02em; }
+  .wrap { padding-inline: max(0px, calc((100% - 640px) / 2)); padding-block: clamp(14px, 3vh, 24px) 48px; display: grid; gap: 22px; overflow: auto; height: 100%; align-content: start; }
+  h1 { margin: 0; font-family: var(--font-score); font-weight: 800; font-size: clamp(30px, 5vh, 44px); line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em; }
   section { display: grid; gap: 8px; }
   input:not([type]) { background: var(--bg-dark); border: 1px solid var(--line); border-radius: var(--r); padding: 9px 12px; outline: none; }
   input:not([type]):focus { border-color: var(--accent); }
