@@ -1,6 +1,6 @@
 # Maintainer: Marek Pilczuk <marek@mp76.pl>
 pkgname=oche
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Keyboard-first darts scorer and practice tracker, made for Omarchy'
 arch=('x86_64')

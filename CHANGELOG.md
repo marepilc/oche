@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-10-23
 
 - Statistics are split by game variant (501 double out, 301 double in/out, Cricket, cut-throat, Around the Clock,
   each drill), with an overview card per variant; keys `0`–`9` switch between them.
